@@ -51,6 +51,12 @@
   "listening": {
     "message": "Listening"
   },
+  "followingTranscript": {
+    "message": "Following the video's transcript"
+  },
+  "findingTranscript": {
+    "message": "Getting the video's transcript"
+  },
   "errorStart": {
     "message": "Can't listen to this tab yet. Wait for the page to load, then click the tinymeet icon in the toolbar."
   },

@@ -23,7 +23,7 @@ flowchart LR
 | `offscreen.js` | Giữ luồng âm thanh, phát lại tiếng gốc ra loa, chuyển âm thanh cho worker |
 | `asr-worker.js` | Tải và lưu mô hình, phát hiện tiếng nói, nhận dạng realtime, báo khi hết câu |
 | `panel.js` (side panel) | Chọn ngôn ngữ, hiện phụ đề, gọi Translator API, xếp hàng câu cần đọc |
-| `youtube.js` | Hiện phụ đề trên video YouTube, báo khi tạm dừng, phát tiếp, tua hoặc đổi video |
+| `youtube.js` | Lấy bản chép lời của video, hiện phụ đề trên video, báo thời điểm đang phát và khi tạm dừng, tua hoặc đổi video |
 | `chrome.tts` | Đọc bản dịch bằng giọng có trên máy |
 
 ## Lý do chọn
@@ -76,6 +76,16 @@ màn hình, tạm dừng, phát tiếp và tua đều chạy đúng. Hai điểm
 
 - Bấm biểu tượng khi trang còn đang tải có thể bị Chrome từ chối. tinymeet báo đợi trang tải xong rồi bấm lại.
 - Người nói một câu dài thì tiếng đọc phải đợi hết câu, có câu mất khoảng 14 giây. Phụ đề trên video vẫn dịch dần trong lúc đó.
+
+### Bản chép lời của YouTube
+
+- Tải thẳng file phụ đề từ YouTube trả về rỗng, nên `youtube.js` mở bảng "Bản chép lời"
+  có sẵn trên trang, đọc nội dung rồi đóng lại. Mất khoảng 0,5 đến 2 giây.
+- Cách này phụ thuộc giao diện YouTube. Khi YouTube đổi giao diện, tinymeet tự quay về
+  nghe trực tiếp, và cần sửa các bộ chọn ở đầu phần "Transcript" trong `youtube.js`.
+- Mốc thời gian chính xác đến giây. Trong lần thử, mỗi câu bắt đầu được đọc trong vòng
+  khoảng nửa giây so với mốc.
+- Ngôn ngữ của lời thoại được tự nhận biết, có thể khác ngôn ngữ người nói.
 
 ## Còn cần thử
 

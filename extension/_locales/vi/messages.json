@@ -51,6 +51,12 @@
   "listening": {
     "message": "Đang nghe"
   },
+  "followingTranscript": {
+    "message": "Đang đọc theo lời thoại có sẵn của video"
+  },
+  "findingTranscript": {
+    "message": "Đang lấy lời thoại của video"
+  },
   "errorStart": {
     "message": "Chưa nghe được tab này. Đợi trang tải xong rồi bấm biểu tượng tinymeet trên thanh công cụ."
   },

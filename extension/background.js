@@ -22,7 +22,9 @@ async function start(tabId) {
     // A tab can be captured only once, so any earlier capture has to end first.
     await chrome.runtime.sendMessage({ to: "offscreen", type: "stop" });
     const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tabId });
-    await chrome.runtime.sendMessage({ to: "offscreen", type: "start", streamId, source, tabId });
+    // Speech recognition is only needed where YouTube has no transcript, which youtube.js finds out.
+    const transcript = await chrome.tabs.sendMessage(tabId, { type: "hasTranscripts" }).catch(() => false);
+    await chrome.runtime.sendMessage({ to: "offscreen", type: "start", streamId, source, tabId, transcript });
   } catch (error) {
     console.warn("Could not start:", error);
     await chrome.storage.session.set({ startError: { at: Date.now() } });
@@ -31,7 +33,7 @@ async function start(tabId) {
 
 async function startUnlessRunning(tabId) {
   const state = await chrome.runtime.sendMessage({ to: "offscreen", type: "getState" }).catch(() => null);
-  const running = state && (state.phase === "loading" || state.phase === "listening");
+  const running = state && ["loading", "listening", "transcript"].includes(state.phase);
   if (!running || state.tabId !== tabId) await start(tabId);
 }
 

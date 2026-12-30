@@ -19,7 +19,7 @@ function toPanel(message) {
   chrome.runtime.sendMessage({ to: "panel", ...message }).catch(() => {});
 }
 
-async function start({ streamId, source, tabId }) {
+async function start({ streamId, source, tabId, transcript }) {
   stop();
   let mine;
   try {
@@ -41,11 +41,19 @@ async function start({ streamId, source, tabId }) {
     });
     tap.port.onmessage = ({ data }) => worker?.postMessage({ type: "audio", pcm: data }, [data.buffer]);
     recognition.createMediaStreamSource(stream).connect(tap).connect(recognition.destination);
-    recognize(source);
+    if (transcript) followTranscript();
+    else recognize(source);
   } catch (error) {
     if (mine && capture !== mine) return;
     fail("capture", error);
   }
+}
+
+/** The panel reads the video's transcript: only the volume is needed from here. */
+function followTranscript() {
+  worker?.terminate();
+  worker = null;
+  setState({ phase: "transcript" });
 }
 
 function recognize(source) {
@@ -103,7 +111,8 @@ chrome.runtime.onMessage.addListener((message, _sender, respond) => {
   else if (message.type === "reset" && worker) {
     resets++;
     worker.postMessage({ type: "reset" });
-  } else if (message.type === "setSource" && capture) recognize(message.source);
+  } else if (message.type === "recognize" && capture) recognize(message.source);
+  else if (message.type === "followTranscript" && capture) followTranscript();
   respond(state);
 });
 

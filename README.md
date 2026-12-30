@@ -17,7 +17,11 @@ Cần Chrome 138 trở lên trên máy tính.
 Lần đầu dùng mỗi ngôn ngữ nói, tinymeet tải một mô hình khoảng 30 đến 40 MB từ
 GitHub. Từ lần sau, chỉ cần bấm biểu tượng là bắt đầu nghe.
 
-**Trên YouTube**, phụ đề dịch hiện ngay trên video, kể cả khi xem toàn màn hình.
+**Trên YouTube**, nếu video có bản chép lời, tinymeet lấy trước lời thoại, dịch sẵn và
+đọc từng câu đúng lúc trong video, không cần tải mô hình nhận dạng. Video không có
+bản chép lời thì tinymeet nghe trực tiếp như các tab khác.
+
+Phụ đề dịch hiện ngay trên video, kể cả khi xem toàn màn hình.
 Tạm dừng video thì tiếng đọc cũng dừng, tua hoặc đổi video thì bỏ các câu cũ. Trang
 YouTube mở từ trước khi cài hoặc cập nhật tinymeet cần được tải lại một lần.
 

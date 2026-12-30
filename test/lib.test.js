@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { canTranslate, defaultTarget, languageName, modelUrl, SOURCES, TARGETS, translationCode } from "../extension/lib/languages.js";
 import { SpeechQueue } from "../extension/lib/speech-queue.js";
+import { Pace, sentenceAt, spokenText, toSentences } from "../extension/lib/transcript.js";
 import { joinWords } from "../extension/lib/text.js";
 import { pickVoice, voicesFor } from "../extension/lib/voices.js";
 
@@ -103,4 +104,42 @@ test("both interface languages have the same messages, and the panel's all exist
   const used = [...file("panel.html").matchAll(/data-i18n="(\w+)"/g), ...file("panel.js").matchAll(/\bt\("(\w+)"/g)];
   assert.ok(used.length > 10);
   for (const [, key] of used) assert.ok(en[key], key);
+});
+
+test("drops sounds and joins caption lines into sentences", () => {
+  assert.equal(spokenText("♪ We're no strangers ♪ [Music] >> to love (Applause)"), "We're no strangers to love");
+  const sentences = toSentences([
+    { start: 0, text: "[Music]" },
+    { start: 2, text: "so in college" },
+    { start: 4, text: "I wrote papers." },
+    { start: 7, text: "Now" },
+    { start: 8, text: "(Laughter)" },
+    { start: 10, text: "listen" },
+  ]);
+  assert.deepEqual(sentences, [
+    { start: 2, end: 7, text: "so in college I wrote papers." },
+    { start: 7, end: 8, text: "Now" },
+    { start: 10, end: 15, text: "listen" },
+  ]);
+  assert.equal(sentenceAt(sentences, 3), 0);
+  assert.equal(sentenceAt(sentences, 7), 1);
+  assert.equal(sentenceAt(sentences, 9), -1);
+  assert.equal(sentenceAt(sentences, 1), -1);
+});
+
+test("captions without punctuation are cut before they get too long", () => {
+  const sentences = toSentences(Array.from({ length: 12 }, (_, i) => ({ start: i * 4, text: "a few words" })));
+  assert.ok(sentences.length >= 4);
+  for (const { start, end } of sentences) assert.ok(end - start <= 12);
+});
+
+test("reads faster when a sentence has little time, and learns the voice's pace", () => {
+  const pace = new Pace("vi");
+  const text = "x".repeat(56);
+  assert.equal(pace.rateFor(text, 10), 1);
+  assert.equal(pace.rateFor(text, 1), 1.8);
+  const before = pace.rateFor(text, 3);
+  assert.ok(before > 1 && before < 1.8);
+  pace.learn(text, 1, 6); // slower than assumed
+  assert.ok(pace.rateFor(text, 3) > before);
 });

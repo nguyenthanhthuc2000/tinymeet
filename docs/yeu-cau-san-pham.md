@@ -24,6 +24,7 @@ ngôn ngữ đích), **đọc** (bản dịch thành tiếng).
 | Đọc bản dịch | Mỗi câu dịch được đọc theo thứ tự, không đọc chồng lên nhau |
 | Điều chỉnh âm thanh | Giảm tiếng gốc khi đang đọc bản dịch, có nút tắt tiếng đọc |
 | Xem YouTube | Phụ đề dịch hiện trên video, cả khi toàn màn hình, và chạy theo khi người nói chưa hết câu. Tạm dừng, tua, đổi video thì tiếng đọc theo kịp. Tắt được phụ đề trên video |
+| Đọc theo lời thoại YouTube | Video có bản chép lời thì dịch trước và đọc khớp với hình, tự tăng tốc độ đọc cho vừa thời lượng mỗi câu. Không có thì nghe trực tiếp |
 | Dừng | Một nút dừng toàn bộ việc nghe, dịch và đọc |
 
 Chưa làm ở bản đầu tiên: nhận dạng qua micro, tự nhận biết ngôn ngữ đang nói,
