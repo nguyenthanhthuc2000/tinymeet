@@ -3,7 +3,21 @@
 Extension Chrome dịch giọng nói realtime: nghe âm thanh của tab đang mở, hiện phụ
 đề và đọc bản dịch thành tiếng.
 
-> **Trạng thái:** đang ở giai đoạn thiết kế, chưa có code để cài đặt.
+> **Trạng thái:** có bản chạy thử đầu tiên, chưa đưa lên Chrome Web Store.
+
+## Cài bản chạy thử
+
+Cần Chrome 138 trở lên trên máy tính.
+
+1. Mở `chrome://extensions` và bật **Chế độ dành cho nhà phát triển**.
+2. Bấm **Tải tiện ích đã giải nén** rồi chọn thư mục `extension` của repo này.
+3. Ghim biểu tượng tinymeet lên thanh công cụ, mở tab cần dịch và bấm vào biểu tượng.
+4. Chọn hai ngôn ngữ, bấm **Tải gói dịch** nếu được hỏi, rồi bấm **Bắt đầu nghe**.
+
+Lần đầu dùng mỗi ngôn ngữ nói, tinymeet tải một mô hình khoảng 30 đến 40 MB từ
+GitHub. Từ lần sau, chỉ cần bấm biểu tượng là bắt đầu nghe.
+
+Chạy kiểm thử: `npm test`.
 
 ## Cách hoạt động
 
@@ -11,8 +25,8 @@ Extension Chrome dịch giọng nói realtime: nghe âm thanh của tab đang m�
 2. Translator API của Chrome dịch sang ngôn ngữ bạn chọn.
 3. Chrome đọc bản dịch bằng giọng có trên máy.
 
-Theo thiết kế, tinymeet nhận dạng 23 ngôn ngữ và dịch được 17 trong số đó. Có thể
-dịch sang tiếng Việt, nhưng chưa dịch được từ tiếng Việt.
+tinymeet nhận dạng các ngôn ngữ của tinyasr, gồm cả tiếng Việt. Ngôn ngữ nào Chrome
+chưa dịch được thì chỉ có phụ đề gốc.
 
 ## Tài liệu
 
@@ -22,5 +36,5 @@ dịch sang tiếng Việt, nhưng chưa dịch được từ tiếng Việt.
 
 ## Giấy phép
 
-Repo hiện dùng [MIT](LICENSE). Dự án sẽ chuyển sang GPL-3.0 trở lên khi đưa tinyasr
-vào, vì tinyasr dùng giấy phép này.
+Repo dùng [MIT](LICENSE). Bản tinyasr đi kèm dùng Apache 2.0, xem
+[extension/vendor/tinyasr](extension/vendor/tinyasr/README.md).

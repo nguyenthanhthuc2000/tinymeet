@@ -1,0 +1,98 @@
+{
+  "appDescription": {
+    "message": "Dịch giọng nói trong tab đang mở và đọc bản dịch thành tiếng, ngay trên máy của bạn."
+  },
+  "actionTitle": {
+    "message": "Dịch giọng nói của tab này"
+  },
+  "source": {
+    "message": "Người nói dùng"
+  },
+  "target": {
+    "message": "Dịch sang"
+  },
+  "voice": {
+    "message": "Giọng đọc"
+  },
+  "speak": {
+    "message": "Đọc bản dịch"
+  },
+  "start": {
+    "message": "Bắt đầu nghe"
+  },
+  "stop": {
+    "message": "Dừng"
+  },
+  "networkVoice": {
+    "message": "$NAME$ (qua mạng)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "noVoice": {
+    "message": "Không có"
+  },
+  "idle": {
+    "message": "Chưa nghe tab nào."
+  },
+  "loading": {
+    "message": "Đang chuẩn bị nhận dạng: $PERCENT$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "listening": {
+    "message": "Đang nghe"
+  },
+  "errorStart": {
+    "message": "Chưa nghe được tab này. Mở tab cần dịch rồi bấm biểu tượng tinymeet trên thanh công cụ."
+  },
+  "errorCapture": {
+    "message": "Không lấy được âm thanh của tab. Bấm biểu tượng tinymeet để thử lại."
+  },
+  "errorDownload": {
+    "message": "Không tải được mô hình nhận dạng. Kiểm tra mạng rồi bấm Bắt đầu nghe."
+  },
+  "errorRecognize": {
+    "message": "Nhận dạng bị lỗi. Bấm Bắt đầu nghe để thử lại."
+  },
+  "onlySubtitles": {
+    "message": "Chrome chưa dịch được cặp ngôn ngữ này nên chỉ có phụ đề gốc."
+  },
+  "sameLanguage": {
+    "message": "Hai ngôn ngữ giống nhau nên chỉ có phụ đề gốc."
+  },
+  "needsPack": {
+    "message": "Cần tải gói dịch của Chrome một lần cho cặp ngôn ngữ này."
+  },
+  "getPack": {
+    "message": "Tải gói dịch"
+  },
+  "packLoading": {
+    "message": "Đang tải gói dịch: $PERCENT$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "packFailed": {
+    "message": "Không tải được gói dịch. Thử lại sau."
+  },
+  "noDeviceVoice": {
+    "message": "Máy chưa có giọng đọc cho ngôn ngữ này nên chỉ hiện phụ đề."
+  },
+  "translateFailed": {
+    "message": "Không dịch được câu này"
+  },
+  "skipped": {
+    "message": "Chưa đọc vì người nói quá nhanh"
+  },
+  "empty": {
+    "message": "Câu dịch sẽ hiện ở đây khi có người nói."
+  }
+}

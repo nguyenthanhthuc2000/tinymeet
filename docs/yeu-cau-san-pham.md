@@ -1,6 +1,6 @@
 # tinymeet: yêu cầu sản phẩm
 
-> **Trạng thái:** đã chốt hướng ngày 30/12/2026, chưa có code. Lý do của từng lựa
+> **Trạng thái:** đã chốt hướng ngày 30/12/2026, có bản chạy thử đầu tiên. Lý do của từng lựa
 > chọn nằm ở [quyet-dinh.md](quyet-dinh.md).
 
 tinymeet là extension trên Chrome, dịch giọng nói realtime và đọc bản dịch thành
@@ -31,20 +31,14 @@ phân biệt người nói, lưu bản ghi, và phát bản dịch vào cuộc h
 ## Ngôn ngữ
 
 tinyasr quyết định **ngôn ngữ nói** (nghe được tiếng gì). Công cụ dịch quyết định
-**ngôn ngữ đích**. Bảng dưới đối chiếu 23 ngôn ngữ của tinyasr với
-[Translator API có sẵn trong Chrome](https://developer.chrome.com/docs/ai/translator-api),
-kiểm tra ngày 30/12/2026.
+**ngôn ngữ đích**. Hai danh sách nằm trong
+[languages.js](../extension/lib/languages.js), kiểm tra ngày 30/12/2026.
 
-| Nhóm | Ngôn ngữ |
-| --- | --- |
-| Nghe được và Chrome dịch được (17) | Anh, Nga, Ukraina, Tây Ban Nha, Ý, Bồ Đào Nha, Ả Rập, Indonesia, Pháp, Đức, Trung, Thổ Nhĩ Kỳ, Hindi, Marathi, Ba Lan, Séc, Slovakia |
-| Nghe được nhưng Chrome chưa dịch được (6) | Uzbek, Ba Tư, Khmer, Mã Lai, Azerbaijan, Urdu |
-
-**Tiếng Việt:** tinyasr chưa nghe được tiếng Việt, nên chưa thể dịch từ tiếng
-Việt sang tiếng khác. Chiều ngược lại thì được, vì Translator API có tiếng Việt.
-
-Với sáu ngôn ngữ ở nhóm thứ hai, bản đầu tiên chỉ hiện phụ đề gốc, không dịch và
-không đọc. Giao diện ghi rõ điều này ngay khi chọn ngôn ngữ.
+- tinyasr có hơn 70 ngôn ngữ và biến thể, gồm tiếng Việt, Anh, Nhật, Hàn, Trung, Thái.
+- [Translator API](https://developer.chrome.com/docs/ai/translator-api) dịch được
+  giữa 39 ngôn ngữ, gồm tiếng Việt.
+- Ngôn ngữ nghe được nhưng Chrome chưa dịch được (như Khmer, Mã Lai, Ba Tư) chỉ có
+  phụ đề gốc. Giao diện ghi rõ điều này ngay khi chọn ngôn ngữ.
 
 Giao diện extension có tiếng Việt và tiếng Anh, theo ngôn ngữ của Chrome.
 
@@ -54,7 +48,7 @@ Giao diện extension có tiếng Việt và tiếng Anh, theo ngôn ngữ của
   dịch. Con số này sẽ được chỉnh sau khi đo thử.
 - **Riêng tư:** âm thanh không rời khỏi máy. Việc dịch chạy trên máy bằng
   Translator API. Khi chọn giọng đọc, ưu tiên giọng không dùng mạng.
-- **Tải về lần đầu:** mỗi mô hình tinyasr nặng khoảng 28 đến 36 MiB (nén gzip).
+- **Tải về lần đầu:** mỗi mô hình tinyasr nặng khoảng 29 đến 38 MiB (nén gzip).
   Chỉ tải mô hình của ngôn ngữ được chọn và hiện tiến độ.
 
 ## Các tình huống lỗi cần xử lý

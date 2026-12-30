@@ -1,0 +1,98 @@
+{
+  "appDescription": {
+    "message": "Translates speech in the open tab and reads the translation aloud, on your device."
+  },
+  "actionTitle": {
+    "message": "Translate this tab's speech"
+  },
+  "source": {
+    "message": "Spoken language"
+  },
+  "target": {
+    "message": "Translate to"
+  },
+  "voice": {
+    "message": "Voice"
+  },
+  "speak": {
+    "message": "Read translation aloud"
+  },
+  "start": {
+    "message": "Start listening"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "networkVoice": {
+    "message": "$NAME$ (uses network)",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "noVoice": {
+    "message": "None"
+  },
+  "idle": {
+    "message": "Not listening."
+  },
+  "loading": {
+    "message": "Preparing speech recognition: $PERCENT$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "listening": {
+    "message": "Listening"
+  },
+  "errorStart": {
+    "message": "Can't listen to this tab yet. Open the tab you want, then click the tinymeet icon in the toolbar."
+  },
+  "errorCapture": {
+    "message": "Couldn't get the tab's audio. Click the tinymeet icon to try again."
+  },
+  "errorDownload": {
+    "message": "Couldn't download the speech model. Check your connection, then press Start listening."
+  },
+  "errorRecognize": {
+    "message": "Speech recognition failed. Press Start listening to try again."
+  },
+  "onlySubtitles": {
+    "message": "Chrome can't translate this pair, so only original subtitles are shown."
+  },
+  "sameLanguage": {
+    "message": "Both languages are the same, so only original subtitles are shown."
+  },
+  "needsPack": {
+    "message": "Chrome needs a one-time translation pack for this pair."
+  },
+  "getPack": {
+    "message": "Download pack"
+  },
+  "packLoading": {
+    "message": "Downloading translation pack: $PERCENT$%",
+    "placeholders": {
+      "percent": {
+        "content": "$1"
+      }
+    }
+  },
+  "packFailed": {
+    "message": "Couldn't download the translation pack. Try again."
+  },
+  "noDeviceVoice": {
+    "message": "This device has no voice for this language, so only subtitles are shown."
+  },
+  "translateFailed": {
+    "message": "Couldn't translate this sentence"
+  },
+  "skipped": {
+    "message": "Not read aloud: the speaker is ahead"
+  },
+  "empty": {
+    "message": "Translations appear here when someone speaks."
+  }
+}
