@@ -23,6 +23,7 @@ flowchart LR
 | `offscreen.js` | Giữ luồng âm thanh, phát lại tiếng gốc ra loa, chuyển âm thanh cho worker |
 | `asr-worker.js` | Tải và lưu mô hình, phát hiện tiếng nói, nhận dạng realtime, báo khi hết câu |
 | `panel.js` (side panel) | Chọn ngôn ngữ, hiện phụ đề, gọi Translator API, xếp hàng câu cần đọc |
+| `youtube.js` | Hiện phụ đề trên video YouTube, báo khi tạm dừng, phát tiếp, tua hoặc đổi video |
 | `chrome.tts` | Đọc bản dịch bằng giọng có trên máy |
 
 ## Lý do chọn
@@ -46,7 +47,7 @@ Phiên bản Chrome tối thiểu: **138**, chỉ trên máy tính.
 
 ## Quyền
 
-`tabCapture`, `offscreen`, `sidePanel`, `tts`, `storage`.
+`tabCapture`, `offscreen`, `sidePanel`, `tts`, `storage`, và chạy script trên `www.youtube.com`.
 
 ## Ràng buộc
 
@@ -70,9 +71,15 @@ Việt, giọng do máy tạo:
 - macOS có giọng đọc tiếng Việt trên máy (Linh).
 - Nhận dạng một luồng nhanh hơn thời gian thực khoảng 3 lần khi chạy trong Node.
 
+Trên một video TED thật ở YouTube, tiếng Anh sang tiếng Việt: phụ đề trên video, toàn
+màn hình, tạm dừng, phát tiếp và tua đều chạy đúng. Hai điểm cần biết:
+
+- Bấm biểu tượng khi trang còn đang tải có thể bị Chrome từ chối. tinymeet báo đợi trang tải xong rồi bấm lại.
+- Người nói một câu dài thì tiếng đọc phải đợi hết câu, có câu mất khoảng 14 giây. Phụ đề trên video vẫn dịch dần trong lúc đó.
+
 ## Còn cần thử
 
-1. Google Meet và YouTube thật, nhiều người nói, có tiếng ồn.
+1. Google Meet thật, và video có nhiều người nói hoặc có tiếng ồn.
 2. Windows: giọng đọc có sẵn, nhất là tiếng Việt.
 3. Máy yếu: tốc độ nhận dạng và bộ nhớ. Nếu chậm, tinyasr có bản đa luồng.
 4. Phiên họp dài trên một giờ.

@@ -9,10 +9,13 @@ const ui = chrome.i18n.getUILanguage();
 const toOffscreen = (message) => chrome.runtime.sendMessage({ to: "offscreen", ...message }).catch(() => null);
 
 const settings = {
-  source: null, target: defaultTarget(ui), speak: true, voices: {},
-  ...await chrome.storage.local.get(["source", "target", "speak", "voices"]),
+  source: null, target: defaultTarget(ui), speak: true, overlay: true, voices: {},
+  ...await chrome.storage.local.get(["source", "target", "speak", "overlay", "voices"]),
 };
 let phase = "idle";
+let tabId = null; // the tab being heard
+let jumps = 0; // resets not confirmed yet: words that still arrive are from before the jump
+let place = 0; // grows when the video jumps, so that sentences from before are not read
 let offscreen = null; // open while a session runs, so that closing the panel ends it
 let voices = [];
 let translator = null;
@@ -131,6 +134,48 @@ function silence() {
   chrome.tts.stop();
 }
 
+// ---- Subtitles on the video (youtube.js) ----
+
+const toTab = (message) => { if (tabId !== null) chrome.tabs.sendMessage(tabId, message).catch(() => {}); };
+
+function showOnVideo(caption) {
+  if (settings.overlay) toTab({ type: "caption", ...caption });
+}
+
+/** The sentence still being spoken, translated as it grows: one at a time, always the newest text. */
+let draft = null;
+let drafting = false;
+
+async function showDraft(text) {
+  draft = text;
+  if (!settings.overlay || drafting) return;
+  drafting = true;
+  while (draft) {
+    const source = draft;
+    const using = translator;
+    const from = place;
+    draft = null;
+    const live = using ? await using.translate(source).catch(() => "") : source;
+    // Dropped when the sentence ended meanwhile, or when the video or the languages changed.
+    if (live && using === translator && from === place && $("partial").textContent) showOnVideo({ live });
+  }
+  drafting = false;
+}
+
+async function videoChanged(change) {
+  if (change === "pause") chrome.tts.pause();
+  else if (change === "play") chrome.tts.resume();
+  else {
+    place++;
+    draft = null;
+    silence();
+    $("partial").textContent = "";
+    jumps++;
+    await toOffscreen({ type: "reset" });
+    jumps--;
+  }
+}
+
 // ---- Captions ----
 
 function paragraph(className, text) {
@@ -160,11 +205,14 @@ function addSentence(text) {
     $("sentences").append(item);
     if ($("sentences").children.length > MAX_SENTENCES) $("sentences").firstChild.remove();
   });
+  draft = null;
   const using = translator;
-  if (using) translating = translating.then(() => translate(item, text, using));
+  const from = place;
+  if (using) translating = translating.then(() => translate(item, text, using, from));
+  else showOnVideo({ text, live: "" });
 }
 
-async function translate(item, text, using) {
+async function translate(item, text, using, from) {
   if (using !== translator) return;
   let result;
   try {
@@ -173,6 +221,7 @@ async function translate(item, text, using) {
     if (using !== translator) return;
     console.warn("Translate:", error);
     keepingScroll(() => item.append(paragraph("note", t("translateFailed"))));
+    if (from === place) showOnVideo({ text, live: "" });
     return;
   }
   if (using !== translator) return;
@@ -182,6 +231,8 @@ async function translate(item, text, using) {
     item.classList.remove("untranslated");
     item.prepend(line);
   });
+  if (from !== place) return;
+  showOnVideo({ text: result, live: "" });
   if (settings.speak && currentVoice() && phase === "listening") {
     speech.add(result, () => keepingScroll(() => item.append(paragraph("note", t("skipped")))));
   }
@@ -194,6 +245,7 @@ const running = () => phase === "loading" || phase === "listening";
 function showState(state) {
   const was = running();
   phase = state.phase;
+  tabId = state.tabId ?? tabId;
   const text = {
     idle: () => t("idle"),
     loading: () => t("loading", Math.round((state.progress ?? 0) * 100)),
@@ -210,7 +262,9 @@ function showState(state) {
     offscreen = chrome.runtime.connect();
     offscreen.onDisconnect.addListener(() => { offscreen = null; });
   }
+  if (!was && running()) toTab({ type: "session", on: true });
   if (was && !running()) {
+    toTab({ type: "session", on: false });
     silence();
     $("partial").textContent = "";
   }
@@ -222,11 +276,14 @@ async function startThisTab() {
   await chrome.runtime.sendMessage({ to: "background", type: "start", tabId: tab.id });
 }
 
-chrome.runtime.onMessage.addListener((message) => {
+chrome.runtime.onMessage.addListener((message, sender) => {
   if (message.to !== "panel") return;
   if (message.type === "state") showState(message.state);
-  else if (message.type === "sentence") addSentence(message.text);
-  else if (message.type === "partial") keepingScroll(() => { $("partial").textContent = message.text; });
+  else if (message.type === "sentence" && !jumps) addSentence(message.text);
+  else if (message.type === "partial" && !jumps) {
+    keepingScroll(() => { $("partial").textContent = message.text; });
+    showDraft(message.text);
+  } else if (message.type === "video" && running() && sender.tab?.id === tabId) videoChanged(message.change);
 });
 
 chrome.storage.session.onChanged.addListener(({ startError }) => {
@@ -259,6 +316,10 @@ $("speak").addEventListener("change", async () => {
   if (!settings.speak) silence();
   showNotice();
 });
+$("overlay").addEventListener("change", async () => {
+  await save({ overlay: $("overlay").checked });
+  if (!settings.overlay) toTab({ type: "caption", text: "", live: "" });
+});
 $("get-pack").addEventListener("click", createTranslator);
 $("settings").addEventListener("submit", (event) => event.preventDefault());
 
@@ -267,6 +328,7 @@ for (const element of document.querySelectorAll("[data-i18n]")) element.textCont
 fillLanguages($("source"), SOURCES, settings.source ?? "en");
 fillLanguages($("target"), TARGETS, settings.target);
 $("speak").checked = settings.speak;
+$("overlay").checked = settings.overlay;
 chrome.tts.onVoicesChanged.addListener(refreshVoices);
 
 const { startError } = await chrome.storage.session.get("startError");

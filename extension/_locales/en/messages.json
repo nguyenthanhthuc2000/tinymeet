@@ -17,6 +17,9 @@
   "speak": {
     "message": "Read translation aloud"
   },
+  "overlay": {
+    "message": "Show subtitles on YouTube videos"
+  },
   "start": {
     "message": "Start listening"
   },
@@ -49,7 +52,7 @@
     "message": "Listening"
   },
   "errorStart": {
-    "message": "Can't listen to this tab yet. Open the tab you want, then click the tinymeet icon in the toolbar."
+    "message": "Can't listen to this tab yet. Wait for the page to load, then click the tinymeet icon in the toolbar."
   },
   "errorCapture": {
     "message": "Couldn't get the tab's audio. Click the tinymeet icon to try again."

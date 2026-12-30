@@ -7,6 +7,7 @@ let state = { phase: "idle" };
 let capture = null; // { stream, playback, gain, recognition }
 let worker = null;
 let panels = 0;
+let resets = 0; // asked of the worker and not done yet: what it still sends is from before the jump
 
 function setState(next) {
   state = { ...next, tabId: capture?.tabId };
@@ -49,6 +50,7 @@ async function start({ streamId, source, tabId }) {
 
 function recognize(source) {
   worker?.terminate();
+  resets = 0;
   const mine = worker = new Worker("asr-worker.js", { type: "module" });
   setState({ phase: "loading", progress: 0 });
   mine.onmessage = ({ data }) => {
@@ -56,7 +58,8 @@ function recognize(source) {
     if (data.type === "progress") setState({ phase: "loading", progress: data.progress });
     else if (data.type === "ready") setState({ phase: "listening" });
     else if (data.type === "error") fail(data.code, data.reason);
-    else toPanel(data);
+    else if (data.type === "reset") resets--;
+    else if (!resets) toPanel(data);
   };
   mine.onerror = (event) => { if (worker === mine) fail("recognize", event.message); };
   mine.postMessage({ type: "start", source });
@@ -97,7 +100,10 @@ chrome.runtime.onMessage.addListener((message, _sender, respond) => {
     setTimeout(() => { if (!panels) stop(); }, PANEL_TIMEOUT_MS);
   } else if (message.type === "stop") stop();
   else if (message.type === "duck") duck(message.on);
-  else if (message.type === "setSource" && capture) recognize(message.source);
+  else if (message.type === "reset" && worker) {
+    resets++;
+    worker.postMessage({ type: "reset" });
+  } else if (message.type === "setSource" && capture) recognize(message.source);
   respond(state);
 });
 

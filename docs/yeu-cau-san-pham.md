@@ -23,6 +23,7 @@ ngôn ngữ đích), **đọc** (bản dịch thành tiếng).
 | Phụ đề realtime | Câu gốc hiện dần khi người nói đang nói, bản dịch hiện khi hết câu |
 | Đọc bản dịch | Mỗi câu dịch được đọc theo thứ tự, không đọc chồng lên nhau |
 | Điều chỉnh âm thanh | Giảm tiếng gốc khi đang đọc bản dịch, có nút tắt tiếng đọc |
+| Xem YouTube | Phụ đề dịch hiện trên video, cả khi toàn màn hình, và chạy theo khi người nói chưa hết câu. Tạm dừng, tua, đổi video thì tiếng đọc theo kịp. Tắt được phụ đề trên video |
 | Dừng | Một nút dừng toàn bộ việc nghe, dịch và đọc |
 
 Chưa làm ở bản đầu tiên: nhận dạng qua micro, tự nhận biết ngôn ngữ đang nói,

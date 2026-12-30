@@ -5,6 +5,7 @@ import { joinWords } from "./lib/text.js";
 const VENDOR = "vendor/tinyasr/";
 const CACHE = `tinyasr-${MODELS_VERSION}`;
 let recognizer = null;
+let language = null;
 
 async function gunzip(blob) {
   const stream = blob.stream().pipeThrough(new DecompressionStream("gzip"));
@@ -51,6 +52,7 @@ async function start(source) {
     fetch(`${VENDOR}silero_vad.onnx.gz`).then((r) => r.blob()).then(gunzip),
   ]);
   recognizer = new Recognizer(wasm, model, vad);
+  language = source;
   recognizer.start(source);
   postMessage({ type: "ready" });
 }
@@ -68,6 +70,11 @@ function hear(pcm) {
 onmessage = async ({ data }) => {
   try {
     if (data.type === "start") await start(data.source);
+    // A jump in the video: what was half heard has no ending any more.
+    else if (data.type === "reset") {
+      recognizer?.start(language);
+      postMessage({ type: "reset" });
+    }
     else if (data.type === "audio" && recognizer) hear(data.pcm);
   } catch (error) {
     recognizer = null;
